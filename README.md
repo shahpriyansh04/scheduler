@@ -2,7 +2,7 @@
 
 A timetable for a college department. It shows where each class is, what each teacher is doing, and which rooms are free.
 
-`Next.js` `TypeScript` `Convex` `Tailwind CSS`
+`Next.js` `React` `TypeScript` `Tailwind CSS` `shadcn/ui` `Convex` `React Big Calendar` `Vercel Cron`
 
 **[Demo](https://scheduler-liard-nine.vercel.app)**
 
