@@ -2,6 +2,8 @@
 
 A timetable for a college department. It shows where each class is, what each teacher is doing, and which rooms are free.
 
+`Next.js` `TypeScript` `Convex` `Tailwind CSS`
+
 **[Demo](https://scheduler-liard-nine.vercel.app)**
 
 ![Weekly timetable of a classroom](docs/screenshots/room.webp)
