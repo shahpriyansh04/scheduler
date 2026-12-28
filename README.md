@@ -6,8 +6,6 @@ A timetable for a college department. It shows where each class is, what each te
 
 ![Weekly timetable of a classroom](docs/screenshots/room.webp)
 
-*Screenshots use an invented timetable.*
-
 [What was built](#what-was-built) · [Tech stack and why](#tech-stack-and-why) · [Decisions](#decisions-worth-explaining) · [Limits](#limits) · [Run it](#run-it-locally)
 
 ## The problem
