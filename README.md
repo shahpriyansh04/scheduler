@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Scheduler
 
-## Getting Started
+A timetable for a college department. It shows where each class is, what each teacher is doing, and which rooms are free.
 
-First, run the development server:
+**[Demo](https://scheduler-liard-nine.vercel.app)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What it does
+
+- **Timetables:** a weekly calendar for every classroom and every faculty member.
+- **Free rooms:** lists the empty slots of each room for any day.
+- **Booking:** when you add an event, only rooms of the right type that are free at that time are offered.
+- **One-off events:** the regular timetable and the current week are stored separately, so an extra lecture doesn't change the permanent schedule.
+- **Weekly refresh:** a scheduled job rebuilds the week from the regular timetable.
+
+## Built with
+
+Next.js, TypeScript, Convex, React Big Calendar and Tailwind CSS, deployed on Vercel.
+
+## Run it locally
+
+```sh
+npm install
+npx convex dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Convex asks you to create a project and writes its address to `.env.local`. In a second terminal:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Open http://localhost:3000, then add classrooms and faculty first, because classes need both.
 
-## Learn More
+The refresh job in [`src/app/api/cron/route.ts`](src/app/api/cron/route.ts) has a fixed Convex address. Change it to yours before you deploy.
 
-To learn more about Next.js, take a look at the following resources:
+## Where to look
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- [`convex/week.ts`](convex/week.ts): the weekly refresh and the free-slot search
+- [`convex/classroom.ts`](convex/classroom.ts): the check for available rooms
